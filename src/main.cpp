@@ -7,7 +7,7 @@ SerialInputManager serialInput;
 
 unsigned long bootStartTime = 0;
 bool autoLonTriggered = false;
-const unsigned long TIMEOUT_DURATION = 30000; // Set 10 Detik (10000 ms)
+const unsigned long TIMEOUT_DURATION = 30000; // 30 detik
 
 void setup() {
     Serial.begin(115200);
@@ -23,7 +23,7 @@ void setup() {
 
     Serial.println("\n[SYSTEM] Controller Ready");
     Serial.println("[NAV] Serial Commands Active: W (UP), S (DOWN), D/Enter (OK), A/Esc (BACK)");
-    Serial.println("[TIMEOUT] Auto LON in 10s if no input...");
+    Serial.println("[TIMEOUT] Auto LON in 30s if no input...");
 }
 
 void loop() {

@@ -46,6 +46,9 @@ private:
     bool confirmMode;
     bool saveChoice;
 
+    // Command State
+    bool cmdTriggered;
+
     // Error Message Variables
     char errorHeader[21];
     char errorLine1[21];
@@ -53,10 +56,7 @@ private:
 
     void changeState(SystemState newState);
     void handleBootState();
-    void handleMainMenuState();
     void handleCommandState(const char* title, const char* cmd);
-    void handleIPEditorState(bool isControllerIP);
-    void handleStatusScreenState(bool isEthernet);
 
 public:
     FSM();

@@ -13,6 +13,8 @@
 #define PIN_I2C_SCL      15
 
 // --- Push Buttons Pins (INPUT_PULLUP) ---
+// NOTE: GPIO 35/39 are input-only on classic ESP32 and have no internal pull-up.
+// Ensure external pull-up resistors for BTN_OK/BTN_BACK.
 #define PIN_BTN_UP       32
 #define PIN_BTN_DOWN     33
 #define PIN_BTN_OK       35

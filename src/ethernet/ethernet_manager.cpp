@@ -36,8 +36,12 @@ EthernetManager::EthernetManager() : ethConnected(false) {
 }
 
 bool EthernetManager::begin(const NetworkConfig &config) {
-    WiFi.onEvent(WiFiEvent);
-    
+    static bool eventRegistered = false;
+    if (!eventRegistered) {
+        WiFi.onEvent(WiFiEvent);
+        eventRegistered = true;
+    }
+
     if (!ETH.begin(ETH_PHY_ADDR, ETH_PHY_POWER, ETH_PHY_MDC, ETH_PHY_MDIO, ETH_PHY_LAN8720, ETH_CLK_MODE)) {
         DEBUG_PRINTLN("[ETH] LAN8720 Hardware Init Failed");
         return false;
