@@ -2,6 +2,7 @@
 #include "fsm/fsm.h"
 #include "input/serial_input.h"
 
+#ifndef PIO_UNIT_TESTING
 FSM fsm;
 SerialInputManager serialInput;
 
@@ -129,3 +130,4 @@ void loop() {
 //     // 3. Jalankan pembaruan FSM & Tombol Fisik
 //     fsm.update();
 // }
+#endif // PIO_UNIT_TESTING
